@@ -108,7 +108,7 @@ function marcadoresHtml(){const a=mkLer();if(!a.length)return '';
 M.addEventListener('click',e=>{const x=e.target.closest('.mkx');if(x){e.preventDefault();const a=mkLer();a.splice(+x.dataset.i,1);mkGrava(a);home()}
  const t=e.target.closest('#btodasn');if(t){const vs=[...M.querySelectorAll('.v')],abre=t.dataset.s!='1';vs.forEach(v=>{const nb=v.querySelector('.nb'),ex=v.querySelector('.nt');if(!nb)return;if(abre&&!ex)nb.click();else if(!abre&&ex)ex.remove()});t.dataset.s=abre?'1':'0';t.textContent=abre?'Fechar todos os comentários':'Abrir todos os comentários'}});
 function grupos(){const o={};B.forEach((b,i)=>{(o[b.g]=o[b.g]||[]).push(i)});return o}
-function home(){cur=null;let h='<h1>Vulgata Clementina</h1><p class="sub">Latim (Sisto-Clementina) e português (Pe. Antônio Pereira de Figueiredo)</p>';
+function home(){cur=null;let h='<h1>Vulgata Clementina</h1><p class="sub">Latim (Sisto-Clementina) e português (Pe. Antônio Pereira de Figueiredo)</p><p class="vs" style="font-size:16px;opacity:.85;text-align:center;margin:.3em 0">Versão 7 · 30/12/2026, 12h22</p>';
  const u=LS.get('pos','');if(u){const p=u.split('/');if(IDX[p[0]]!==undefined)h+='<a class="cont" href="#/'+encodeURIComponent(p[0])+'/'+p[1]+'">Continuar: '+esc(rotC(B[IDX[p[0]]],+p[1]))+'</a>'}
  h+=marcadoresHtml();
  h+='<details class="g"><summary>Apresentação da Vulgata Clementina (Trento, 1592)</summary><div class="grade" style="grid-template-columns:1fr">'+D.ap.map((l,i)=>'<a href="#/apres/'+i+'">'+esc(l.t)+(l.l?'<small>'+esc(l.l)+'</small>':'')+'</a>').join('')+'</div></details>';

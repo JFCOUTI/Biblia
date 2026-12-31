@@ -6,9 +6,9 @@ body[data-tema=escuro]{--fundo:#1f1a12;--papel:#2a2318;--texto:#e8dcc4;--vinho:#
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--fundo);color:var(--texto);font-family:Georgia,"Times New Roman",Times,serif;line-height:1.5;font-size:var(--fs,18px)}
 header{position:sticky;top:0;z-index:5;background:var(--papel);border-bottom:1px solid var(--linha);padding:6px 8px;display:flex;flex-wrap:wrap;gap:5px;align-items:center}
-header .tit{flex:1 1 8rem;font-weight:bold;color:var(--marrom);font-size:.95rem;min-width:6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header .tit{flex:1 1 8rem;font-weight:bold;color:var(--marrom);font-size:15.2px;min-width:6rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 button,input{font:inherit;color:inherit}
-header button{font-size:.85rem;padding:4px 9px;border:1px solid var(--linha);border-radius:5px;background:var(--botao);cursor:pointer}
+header button{font-size:13.6px;padding:4px 9px;border:1px solid var(--linha);border-radius:5px;background:var(--botao);cursor:pointer}
 #bbox{display:none;width:100%;gap:6px}#bbox.on{display:flex}
 #bs{flex:1;min-width:0;padding:6px 8px;border:1px solid var(--linha);border-radius:5px;background:var(--fundo);color:inherit;font-size:1rem}
 #bgo{border:1px solid var(--linha);background:var(--papel);color:var(--marrom);border-radius:5px;padding:0 14px;font-size:1rem;font-weight:bold;cursor:pointer}
@@ -51,7 +51,7 @@ body.m-la .v .la,body.m-pt .v .pt{grid-row:1}
 .mk{display:flex;align-items:stretch;gap:4px}.mk a{flex:1}.mkx{border:1px solid var(--linha);background:transparent;color:inherit;border-radius:8px;padding:0 12px;font-size:1.2em;cursor:pointer}.cx{text-align:center;margin:6px 0}.cx button{border:1px solid var(--linha);background:transparent;color:inherit;border-radius:14px;padding:5px 14px;font-size:.85rem;cursor:pointer}
 details.g>.intro{padding:4px 14px 12px}.intro p{margin:.6em 0;text-align:justify}.arg{text-align:center;font-size:.8rem;letter-spacing:.02em;color:var(--marrom);margin:2px 0 10px}body.m-la .arg{display:none}
 footer{margin:26px 0 0;text-align:center;font-size:.8rem;color:var(--marrom)}
-</style></head>
+html{font-size:calc(var(--fs,18px)*16/18)}h1,h2,summary{overflow-wrap:break-word}</style></head>
 <body>
 <header><button id="bhome" type="button" title="Início">⌂ Início</button><span class="tit" id="tit"></span><button id="blup" type="button" title="Buscar">🔍</button><button id="bmenos" type="button">A−</button><button id="bmais" type="button">A+</button><button id="btema" type="button">☾/☀</button><button id="bmodo" type="button"></button>
 <div id="bbox"><span class="cx"><input id="bs" type="search" enterkeyhint="search" placeholder="Referência (Jo 3,16) ou palavra (latim ou português)" autocomplete="off" autocapitalize="off" spellcheck="false"><button id="limpar" type="button" aria-label="Apagar a busca" hidden>✕</button></span><button id="bgo" type="button">Buscar</button></div></header>
@@ -108,7 +108,7 @@ function marcadoresHtml(){const a=mkLer();if(!a.length)return '';
 M.addEventListener('click',e=>{const x=e.target.closest('.mkx');if(x){e.preventDefault();const a=mkLer();a.splice(+x.dataset.i,1);mkGrava(a);home()}
  const t=e.target.closest('#btodasn');if(t){const vs=[...M.querySelectorAll('.v')],abre=t.dataset.s!='1';vs.forEach(v=>{const nb=v.querySelector('.nb'),ex=v.querySelector('.nt');if(!nb)return;if(abre&&!ex)nb.click();else if(!abre&&ex)ex.remove()});t.dataset.s=abre?'1':'0';t.textContent=abre?'Fechar todos os comentários':'Abrir todos os comentários'}});
 function grupos(){const o={};B.forEach((b,i)=>{(o[b.g]=o[b.g]||[]).push(i)});return o}
-function home(){cur=null;let h='<h1>Vulgata Clementina</h1><p class="sub">Latim (Sisto-Clementina) e português (Pe. Antônio Pereira de Figueiredo)</p><p class="vs" style="font-size:16px;opacity:.85;text-align:center;margin:.3em 0">Versão 7 · 30/12/2026, 12h22</p>';
+function home(){cur=null;let h='<h1>Vulgata Clementina</h1><p class="sub">Latim (Sisto-Clementina) e português (Pe. Antônio Pereira de Figueiredo)</p><p class="vs" style="font-size:1rem;opacity:.85;text-align:center;margin:.3em 0">Versão 8 · 31/12/2026, 00h52</p>';
  const u=LS.get('pos','');if(u){const p=u.split('/');if(IDX[p[0]]!==undefined)h+='<a class="cont" href="#/'+encodeURIComponent(p[0])+'/'+p[1]+'">Continuar: '+esc(rotC(B[IDX[p[0]]],+p[1]))+'</a>'}
  h+=marcadoresHtml();
  h+='<details class="g"><summary>Apresentação da Vulgata Clementina (Trento, 1592)</summary><div class="grade" style="grid-template-columns:1fr">'+D.ap.map((l,i)=>'<a href="#/apres/'+i+'">'+esc(l.t)+(l.l?'<small>'+esc(l.l)+'</small>':'')+'</a>').join('')+'</div></details>';
